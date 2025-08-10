@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Copia-Carrossel Redes Sociais</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="contatos">Contatos e Links</h1>
+        <h2 class="contatos2">Fone: (014)099000-0000</h2>
+        <div class="outerBox">
+           <div class="box">
+            <div class="item" style="--posicao: 1"><img src="/imgs/1 imagem.png" alt=""></div>
+            
+            <span style="--i: 1;"><a href="/paginas2/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/linkedin.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 2;"><a href="/paginas3/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/github.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 3;"><a href="/paginas4/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/3d icon whatsapp.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 4;"><a href="/paginas5/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/3d icon facebook.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 5;"><a href="/paginas6/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/twitter x.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 6;"><a href="/paginas7/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/3d icon twitter.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 7;"><a href="/paginas8/index2.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/youtube 2.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+            <span style="--i: 8;"><a href="/paginas/index1.html" class=""><model-viewer  class="model"src="/Img-3D-Redes/instagram.glb" alt="Modelo 3D" auto-rotate camera-controls ar style="width: 200px; height: 100px;"></model-viewer></a></span>
+           </div>
+        </div>
+    </div>
+
+    <button class="button" id="prev">◀</button>
+    <button class="button" id="next">▶</button>
+
+    <script>
+        let currentAngle = 0;
+        const step = 45; // 360/8 itens dividido da o total de 45
+        const box = document.querySelector('.box');
+        const outerBox = document.querySelector('.outerBox');
+        
+        // função para girar manualmente
+        function rotateCarousel(direction) {
+            outerBox.classList.add('paused'); // para animação automática
+            if (direction === 'next') {
+                currentAngle -= step;
+            } else {
+                currentAngle += step;
+            }
+            box.style.transform = `perspective(1000px) rotateY(${currentAngle}deg)`;
+        }
+        
+        // botões
+        document.getElementById('next').addEventListener('click', () => rotateCarousel('next'));
+        document.getElementById('prev').addEventListener('click', () => rotateCarousel('prev'));
+        
+        // opcional: voltar ao automático após 15s sem interação
+        let timer;
+        function resetAutoRotate() {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                outerBox.classList.remove('paused');
+                box.style.transform = ''; // remove rotação manual, volta à animação CSS
+            }, 15000);
+        }
+        document.getElementById('next').addEventListener('click', resetAutoRotate);
+        document.getElementById('prev').addEventListener('click', resetAutoRotate);
+    </script>
+
+</body>
+</html>

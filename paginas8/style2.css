@@ -1,0 +1,14 @@
+body{
+    background: linear-gradient(90deg, #9301d1, #81902e,#96fde3);
+}
+
+h1{
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    color: #000;
+    font-size: 4rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
